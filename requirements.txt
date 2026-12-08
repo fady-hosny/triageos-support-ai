@@ -1,0 +1,10 @@
+# Pinned to the versions that produced artifacts/metrics.json.
+# Python 3.10+
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+joblib==1.5.2
+duckdb==1.5.6
+mlflow==3.18.0

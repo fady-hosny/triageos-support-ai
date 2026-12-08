@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage Console — support ticket routing</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark">Triage Console<span>support ticket routing</span></div>
+  <div class="meta" id="buildmeta"></div>
+  <div class="chips">
+    <div class="chip">intent acc <b id="chip-intent">—</b></div>
+    <div class="chip">queue acc <b id="chip-queue">—</b></div>
+    <div class="chip">held-out n=<b id="chip-n">—</b></div>
+  </div>
+  <nav class="links">
+    <a href="https://github.com/fady-hosny/triageos-support-ai" target="_blank" rel="noopener">source</a>
+    <a href="https://fady-hosny-vercel-app.vercel.app" target="_blank" rel="noopener">portfolio</a>
+  </nav>
+</header>
+
+<main>
+  <div class="col">
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1 · Ticket</h2>
+        <span class="hint">ctrl+enter to classify</span>
+      </div>
+      <div class="panel-body">
+        <textarea id="input" spellcheck="false" placeholder="Paste a customer message in English"></textarea>
+        <div class="toolbar">
+          <span class="counter" id="counter">0 chars</span>
+          <span class="spacer"></span>
+          <select id="examples"><option value="">Load a held-out example…</option></select>
+          <button id="run" class="primary">Classify</button>
+        </div>
+        <div class="status" id="input-status"></div>
+      </div>
+      <div class="notice" id="scriptnotice" hidden></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2 · Decision</h2>
+        <span class="hint" id="decision-meta"></span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Queue</div><div class="value" id="s-queue">—</div></div>
+        <div class="stat"><div class="label">Intent</div><div class="value mono" id="s-intent">—</div></div>
+        <div class="stat"><div class="label">Confidence</div><div class="value mono" id="s-conf">—</div></div>
+        <div class="stat"><div class="label">Route</div><div class="value" id="s-route">—</div></div>
+      </div>
+      <table id="top-table">
+        <thead><tr><th class="num">#</th><th>Intent</th><th>Queue</th><th class="num">Probability</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="note" id="decision-note"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>5 · Model card</h2><span class="hint">what produced these numbers</span></div>
+      <table id="card-table"><tbody></tbody></table>
+    </section>
+
+    <details class="panel">
+      <summary>Per-queue accuracy on the held-out split</summary>
+      <div class="panel-body">
+        <table id="queue-table">
+          <thead><tr><th>Queue</th><th class="num">Test rows</th><th class="num">Accuracy</th><th class="num">Macro-F1</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="col">
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3 · Evidence</h2>
+        <span class="hint">weight × tf-idf, chosen intent</span>
+      </div>
+      <table id="why-table">
+        <thead><tr><th>Feature</th><th class="num">tf-idf</th><th class="num">Contribution</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="note" id="why-note"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>4 · Reply template</h2>
+        <span class="hint">assembled from the routing policy</span>
+      </div>
+      <table class="reply" id="reply-table"><tbody></tbody></table>
+      <div class="toolbar" style="padding:0 12px 12px">
+        <span class="spacer"></span>
+        <button id="copy">Copy reply</button>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel wide">
+    <div class="panel-head">
+      <h2>Measured performance</h2>
+      <span class="hint" id="measured-meta"></span>
+    </div>
+    <div class="split">
+      <div><table id="metrics-table"><tbody></tbody></table></div>
+      <div><table id="error-table"><tbody></tbody></table></div>
+    </div>
+    <div class="note" id="measured-note"></div>
+  </section>
+
+</main>
+
+<footer>
+  Model trained on <b>Banking77</b> (PolyAI, CC BY 4.0): 10,003 real customer support messages, 77 intents.
+  Every figure on this page is read from
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/web/model.js">web/model.js</a>, which
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/src/export_web.py">src/export_web.py</a>
+  writes from
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/artifacts/metrics.json">artifacts/metrics.json</a>;
+  that file is produced by
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/src/evaluate.py">src/evaluate.py</a>
+  on the official test split. Nothing is typed in by hand and nothing is fetched at run time.
+  Pipeline and reproduction steps:
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/README.md">README.md</a> ·
+  detailed tables:
+  <a href="https://github.com/fady-hosny/triageos-support-ai/blob/main/reports/metrics.md">reports/metrics.md</a> ·
+  source: <a href="https://github.com/fady-hosny/triageos-support-ai">github.com/fady-hosny/triageos-support-ai</a>
+</footer>
+
+<script src="model.js"></script>
+<script src="triage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

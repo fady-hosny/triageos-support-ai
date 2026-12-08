@@ -1,0 +1,11 @@
+{
+  "parity_rows": 300,
+  "intent_mismatches": 0,
+  "max_probability_difference": 1.1102230246251565e-16,
+  "tolerance": 1e-09,
+  "parity_passed": true,
+  "exported_accuracy": 0.887987012987013,
+  "sklearn_accuracy": 0.887987012987013,
+  "accuracy_gap": 0.0,
+  "examples_of_mismatch": []
+}

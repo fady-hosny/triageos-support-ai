@@ -1,0 +1,34 @@
+{
+  "evaluated_on": "the official Banking77 test split (3,080 rows)",
+  "features": "the same TF-IDF matrix for all three: 10292 word 1-2 grams, min_df=2, sublinear tf, L2",
+  "tuning": "none (Naive Bayes alpha=1.0, LinearSVC C=1.0, logistic regression C=4.0 as shipped)",
+  "models": [
+    {
+      "model": "Multinomial Naive Bayes",
+      "accuracy": 0.799025974025974,
+      "macro_f1": 0.7857434224954007,
+      "weighted_f1": 0.7857434224954006,
+      "fit_seconds": 0.0,
+      "has_probabilities": true
+    },
+    {
+      "model": "LinearSVC",
+      "accuracy": 0.8905844155844156,
+      "macro_f1": 0.890564926750871,
+      "weighted_f1": 0.8905649267508707,
+      "fit_seconds": 0.4,
+      "has_probabilities": false
+    },
+    {
+      "model": "Logistic regression (shipped)",
+      "accuracy": 0.887987012987013,
+      "macro_f1": 0.8884739184079462,
+      "weighted_f1": 0.8884739184079462,
+      "fit_seconds": 4.6,
+      "has_probabilities": true
+    }
+  ],
+  "best_by_macro_f1": "LinearSVC",
+  "shipped": "Logistic regression (shipped)",
+  "why_shipped": "Logistic regression is within 0.0021 macro-F1 of the best model and is the only one of the three that returns a probability per class, which the confidence cut and the interface need; it also exports to a browser as a weight table, which a margin model does not."
+}

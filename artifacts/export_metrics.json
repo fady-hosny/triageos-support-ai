@@ -1,0 +1,10 @@
+{
+  "n": 3080,
+  "accuracy": 0.887987012987013,
+  "top3_accuracy": 0.9675324675324676,
+  "matches_sklearn_accuracy": true,
+  "sklearn_accuracy": 0.887987012987013,
+  "weight_dtype": "int16",
+  "n_features": 10292,
+  "n_classes": 77
+}

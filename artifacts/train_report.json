@@ -1,0 +1,12 @@
+{
+  "train_rows": 10003,
+  "n_features": 10292,
+  "n_intents": 77,
+  "oof_accuracy": 0.8761371588523443,
+  "oof_macro_f1": 0.8747706289253612,
+  "gate": {
+    "threshold": 0.3359740335456403,
+    "coverage": 0.7603718884334699,
+    "accuracy": 0.9500394425453589
+  }
+}

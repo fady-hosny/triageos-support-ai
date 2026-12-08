@@ -1,0 +1,310 @@
+{
+  "generated_at": "2026-12-08T19:46:07+00:00",
+  "dataset": {
+    "name": "Banking77",
+    "train_rows": 10003,
+    "test_rows": 3080,
+    "intents": 77,
+    "queues": 8,
+    "source": "https://huggingface.co/datasets/PolyAI/banking77",
+    "license": "CC BY 4.0",
+    "split_rule": "official Banking77 train/test splits; nothing re-split; the test split is never used for fitting or tuning"
+  },
+  "model": {
+    "type": "TF-IDF (word 1-2 grams, min_df=2, sublinear tf, L2) + multinomial logistic regression",
+    "C": 4.0,
+    "features": 10292,
+    "training": "fitted on the official training split only",
+    "threshold_rule": "confidence cut chosen from 5-fold out-of-fold predictions on the training split"
+  },
+  "intent": {
+    "accuracy": 0.887987012987013,
+    "macro_f1": 0.8884739184079462,
+    "weighted_f1": 0.8884739184079462,
+    "top3_accuracy": 0.9675324675324676,
+    "top5_accuracy": 0.9853896103896104
+  },
+  "queue": {
+    "accuracy": 0.9535714285714286,
+    "macro_f1": 0.9520660158538574,
+    "per_queue": [
+      {
+        "queue": "Cards: issuance & delivery",
+        "support": 480,
+        "accuracy": 0.96875,
+        "macro_f1": 0.9227176942083091
+      },
+      {
+        "queue": "Card payments & disputes",
+        "support": 560,
+        "accuracy": 0.9410714285714286,
+        "macro_f1": 0.9052993308270898
+      },
+      {
+        "queue": "Card security & PIN",
+        "support": 240,
+        "accuracy": 0.9416666666666667,
+        "macro_f1": 0.9564921664605209
+      },
+      {
+        "queue": "Transfers",
+        "support": 400,
+        "accuracy": 0.9575,
+        "macro_f1": 0.8590961715855506
+      },
+      {
+        "queue": "Top-up & balance",
+        "support": 320,
+        "accuracy": 0.95,
+        "macro_f1": 0.8904234861385857
+      },
+      {
+        "queue": "Cash & ATM",
+        "support": 160,
+        "accuracy": 0.925,
+        "macro_f1": 0.9417763157894736
+      },
+      {
+        "queue": "Fees & exchange",
+        "support": 480,
+        "accuracy": 0.9479166666666666,
+        "macro_f1": 0.9023231874184897
+      },
+      {
+        "queue": "Account & identity",
+        "support": 440,
+        "accuracy": 0.975,
+        "macro_f1": 0.9267395972759247
+      }
+    ]
+  },
+  "gate": {
+    "threshold": 0.3359740335456403,
+    "coverage": 0.8337662337662337,
+    "accuracy_when_routed": 0.948208722741433,
+    "review_share": 0.1662337662337663,
+    "accuracy_on_review_rows": 0.5859375,
+    "oof_coverage": 0.7603718884334699,
+    "oof_accuracy": 0.9500394425453589
+  },
+  "worst_intents": [
+    {
+      "intent": "balance_not_updated_after_bank_transfer",
+      "support": 40,
+      "precision": 0.6458333333333334,
+      "recall": 0.775,
+      "f1": 0.7045454545454546
+    },
+    {
+      "intent": "pending_transfer",
+      "support": 40,
+      "precision": 0.7941176470588235,
+      "recall": 0.675,
+      "f1": 0.7297297297297297
+    },
+    {
+      "intent": "card_not_working",
+      "support": 40,
+      "precision": 0.6428571428571429,
+      "recall": 0.9,
+      "f1": 0.75
+    },
+    {
+      "intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "support": 40,
+      "precision": 0.8055555555555556,
+      "recall": 0.725,
+      "f1": 0.7631578947368421
+    },
+    {
+      "intent": "top_up_failed",
+      "support": 40,
+      "precision": 0.7619047619047619,
+      "recall": 0.8,
+      "f1": 0.7804878048780488
+    },
+    {
+      "intent": "topping_up_by_card",
+      "support": 40,
+      "precision": 0.8529411764705882,
+      "recall": 0.725,
+      "f1": 0.7837837837837838
+    },
+    {
+      "intent": "verify_my_identity",
+      "support": 40,
+      "precision": 0.7948717948717948,
+      "recall": 0.775,
+      "f1": 0.7848101265822784
+    },
+    {
+      "intent": "card_payment_not_recognised",
+      "support": 40,
+      "precision": 0.8787878787878788,
+      "recall": 0.725,
+      "f1": 0.7945205479452054
+    },
+    {
+      "intent": "transfer_not_received_by_recipient",
+      "support": 40,
+      "precision": 0.7674418604651163,
+      "recall": 0.825,
+      "f1": 0.7951807228915663
+    },
+    {
+      "intent": "failed_transfer",
+      "support": 40,
+      "precision": 0.7291666666666666,
+      "recall": 0.875,
+      "f1": 0.7954545454545454
+    }
+  ],
+  "confusions": [
+    {
+      "true": "verify_my_identity",
+      "predicted": "why_verify_identity",
+      "count": 6
+    },
+    {
+      "true": "pin_blocked",
+      "predicted": "get_physical_card",
+      "count": 5
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 5
+    },
+    {
+      "true": "unable_to_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 5
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 4
+    },
+    {
+      "true": "card_acceptance",
+      "predicted": "card_not_working",
+      "count": 4
+    },
+    {
+      "true": "card_payment_not_recognised",
+      "predicted": "extra_charge_on_statement",
+      "count": 4
+    },
+    {
+      "true": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "count": 4
+    },
+    {
+      "true": "pending_top_up",
+      "predicted": "top_up_failed",
+      "count": 4
+    },
+    {
+      "true": "transfer_not_received_by_recipient",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "true": "virtual_card_not_working",
+      "predicted": "card_not_working",
+      "count": 4
+    },
+    {
+      "true": "virtual_card_not_working",
+      "predicted": "getting_virtual_card",
+      "count": 4
+    }
+  ],
+  "near_duplicate": {
+    "rule": "cosine similarity of character 4-grams >= 0.90 against any training row",
+    "test_rows_with_near_copy_in_train": 446,
+    "share": 0.1448051948051948,
+    "accuracy_on_unseen_rows": 0.8735763097949886,
+    "n_unseen_rows": 2634,
+    "accuracy_on_near_duplicate_rows": 0.9730941704035875
+  },
+  "confidence_bins": [
+    {
+      "from": 0.0,
+      "to": 0.1,
+      "n": 51,
+      "mean_confidence": 0.07895709080112587,
+      "accuracy": 0.21568627450980393
+    },
+    {
+      "from": 0.1,
+      "to": 0.2,
+      "n": 173,
+      "mean_confidence": 0.15286111950141748,
+      "accuracy": 0.5317919075144508
+    },
+    {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 208,
+      "mean_confidence": 0.2531443881756058,
+      "accuracy": 0.6538461538461539
+    },
+    {
+      "from": 0.3,
+      "to": 0.4,
+      "n": 224,
+      "mean_confidence": 0.3510171055937605,
+      "accuracy": 0.7678571428571429
+    },
+    {
+      "from": 0.4,
+      "to": 0.5,
+      "n": 244,
+      "mean_confidence": 0.4488712017141314,
+      "accuracy": 0.8155737704918032
+    },
+    {
+      "from": 0.5,
+      "to": 0.6,
+      "n": 297,
+      "mean_confidence": 0.5504481729465825,
+      "accuracy": 0.936026936026936
+    },
+    {
+      "from": 0.6,
+      "to": 0.7,
+      "n": 297,
+      "mean_confidence": 0.6530016884121834,
+      "accuracy": 0.9393939393939394
+    },
+    {
+      "from": 0.7,
+      "to": 0.8,
+      "n": 406,
+      "mean_confidence": 0.7502817055309944,
+      "accuracy": 0.9729064039408867
+    },
+    {
+      "from": 0.8,
+      "to": 0.9,
+      "n": 497,
+      "mean_confidence": 0.8516131498301458,
+      "accuracy": 0.9919517102615694
+    },
+    {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 683,
+      "mean_confidence": 0.9480265357729055,
+      "accuracy": 0.9956076134699854
+    }
+  ],
+  "environment": {
+    "python": "3.10.12",
+    "scikit_learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}
